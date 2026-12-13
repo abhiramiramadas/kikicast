@@ -1,7 +1,6 @@
-document.addEventListener("DOMContentLoaded", function () {
-  const apiKey = //put ur api key;
-  const latitude = //ur desired latitude;
-  const longitude = //ur desired longitude;
+document.addEventListener("DOMContentLoaded", async function () {
+  // API key and location come from .env via the main process (see .env.example)
+  const { apiKey, latitude, longitude } = (await window.electronAPI?.getConfig()) || {};
 
   // Select buttons and main window
   const fButton = document.querySelector(".unit.f"); // F° = minimize
@@ -99,7 +98,12 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // Start weather fetch
-  fetchWeatherData(latitude, longitude);
+  if (!apiKey) {
+    console.error("No OpenWeatherMap key: copy .env.example to .env and add OPENWEATHER_API_KEY.");
+    alert("Add your OpenWeatherMap API key: copy .env.example to .env and set OPENWEATHER_API_KEY.");
+  } else {
+    fetchWeatherData(latitude, longitude);
+  }
 
   window.electronAPI?.onWindowRestored?.(() => {
   const appWindow = document.querySelector(".frame1");

@@ -4,7 +4,7 @@ Weather App
 Overview
 --------
 
-This is a simple desktop weather application built using **Electron** and **OpenWeatherMap API**. It displays real-time weather information for a specific location (currently set to latitude 8.4762, longitude 76.9600) with a modern, transparent UI. The app supports minimizing and closing the window with animations and dynamically updates the background based on whether it is day or night.
+This is a simple desktop weather application built using **Electron** and **OpenWeatherMap API**. It displays real-time weather information for a specific location (set in `.env`; defaults to latitude 8.4762, longitude 76.9600) with a modern, transparent UI. The app supports minimizing and closing the window with animations and dynamically updates the background based on whether it is day or night.
 
 Features
 --------
@@ -34,7 +34,7 @@ To run this application, ensure you have the following installed:
 -   [Node.js](https://nodejs.org/) (v14 or higher recommended)
 -   [npm](https://www.npmjs.com/) (comes with Node.js)
 -   An active internet connection to fetch weather data from the OpenWeatherMap API.
--   An API key from [OpenWeatherMap](https://openweathermap.org/api). The current key is hardcoded in `homepage.js` but should be replaced with your own for production use.
+-   A free API key from [OpenWeatherMap](https://openweathermap.org/api).
 
 Installation
 ------------
@@ -57,12 +57,15 @@ Installation
 
 3.  **Set up the OpenWeatherMap API key**:
 
-    -   The app currently uses a hardcoded API key in `homepage.js`. Replace the `apiKey` variable in `homepage.js` with your own OpenWeatherMap API key:
+    -   Copy `.env.example` to `.env` and put your key in it (and, if you like, your own latitude and longitude):
 
         ```
-        const apiKey = "your-api-key-here";
-
+        OPENWEATHER_API_KEY=your-api-key-here
+        LATITUDE=8.4762
+        LONGITUDE=76.9600
         ```
+
+    -   `.env` is git-ignored, so the key never ends up in the repository. The main process reads it and passes it to the window over IPC.
 
 4.  **Ensure assets are available**:
 
