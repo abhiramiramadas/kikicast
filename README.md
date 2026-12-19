@@ -128,3 +128,9 @@ License
 -------
 
 This project is licensed under the MIT License. See the [LICENSE](https://grok.com/chat/LICENSE) file for details.
+
+## What I learned
+
+**Web skills can make desktop apps.** Electron wraps a web page in a desktop window, so HTML, CSS and JavaScript become an app. The OpenWeatherMap key lives in a `.env` file that isn't committed, my first use of environment variables.
+
+More on [View Source](https://abhiramiramadas.github.io/view-source/projects/kikicast.html), where I explain the tech behind my projects in plain words.
